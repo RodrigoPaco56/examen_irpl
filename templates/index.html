@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3 class="mb-3">📊 Total citas: {{ citas|length }}</h3>
+
+<form class="row mb-4">
+
+<div class="col-md-3">
+<input name="q" value="{{ q }}" placeholder="Buscar..." class="form-control">
+</div>
+
+<div class="col-md-3">
+<input type="date" name="fecha" value="{{ fecha }}" class="form-control">
+</div>
+
+<div class="col-md-3">
+<select name="orden" class="form-control">
+<option value="asc">Ascendente</option>
+<option value="desc">Descendente</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-primary w-100">Filtrar</button>
+</div>
+
+</form>
+
+<div class="row">
+{% for c in citas %}
+<div class="col-md-4">
+<div class="card shadow mb-3">
+<div class="card-body">
+
+<h5>{{ c.mascota }}</h5>
+<p>{{ c.propietario }}</p>
+<p>{{ c.especie }}</p>
+<p>{{ c.fecha }}</p>
+
+<div class="d-flex justify-content-between">
+<a href="/editar/{{ c.id }}" class="btn btn-warning btn-sm">✏️</a>
+
+<a href="/eliminar/{{ c.id }}"
+onclick="return confirm('¿Eliminar cita?')"
+class="btn btn-danger btn-sm">🗑</a>
+</div>
+
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

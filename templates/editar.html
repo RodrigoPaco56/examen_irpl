@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+            <h3 class="text-center mb-3">✏️ Editar Cita</h3>
+
+            <form method="POST">
+
+                <input name="mascota" value="{{ cita.mascota }}" class="form-control mb-3" required>
+
+                <input name="propietario" value="{{ cita.propietario }}" class="form-control mb-3" required>
+
+                <input name="especie" value="{{ cita.especie }}" class="form-control mb-3" required>
+
+                <input type="date" name="fecha" value="{{ cita.fecha }}" class="form-control mb-3" required>
+
+                <button class="btn btn-warning w-100">
+                    <i class="bi bi-arrow-repeat"></i> Actualizar
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
